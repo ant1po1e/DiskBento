@@ -1,0 +1,21 @@
+[package]
+name = "disk-bento"
+version = "0.1.0"
+edition = "2024"
+description = "See where your storage space goes — disk space visualizer built with Rust and GPUI"
+
+[dependencies]
+anyhow = "1.0"
+gpui = "0.3.0"
+gpui_platform = { version = "0.3.0", features = ["wayland", "x11"] }
+image = { version = "0.25", default-features = false, features = ["ico"] }
+rayon = "1.10"
+sysinfo = { version = "0.40", default-features = false, features = ["disk"] }
+
+[build-dependencies]
+embed-resource = "3.0"
+
+[dev-dependencies]
+gpui = { version = "0.3.0", features = ["test-support"] }
+gpui_platform = { version = "0.3.0", features = ["test-support", "wayland", "x11"] }
+tempfile = "3.15"
