@@ -20,6 +20,7 @@ pub struct FolderNode {
 pub struct ScanContext {
     pub files: AtomicU64,
     pub bytes: AtomicU64,
+    dirs: AtomicU64,
     pub current_path: Mutex<String>,
     pub cancelled: AtomicBool,
 }
@@ -35,6 +36,7 @@ impl ScanContext {
         Self {
             files: AtomicU64::new(0),
             bytes: AtomicU64::new(0),
+            dirs: AtomicU64::new(0),
             current_path: Mutex::new(String::new()),
             cancelled: AtomicBool::new(false),
         }
@@ -49,7 +51,9 @@ impl ScanContext {
     }
 
     pub fn set_current_path(&self, path: &Path) {
-        if let Ok(mut guard) = self.current_path.try_lock() {
+        if (self.dirs.fetch_add(1, Ordering::Relaxed) & 0x7F) == 0
+            && let Ok(mut guard) = self.current_path.try_lock()
+        {
             *guard = path.to_string_lossy().into_owned();
         }
     }

@@ -1257,6 +1257,7 @@ dependencies = [
  "rayon",
  "sysinfo 0.40.5",
  "tempfile",
+ "windows-sys 0.61.2",
 ]
 
 [[package]]
